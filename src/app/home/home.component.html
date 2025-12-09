@@ -1,0 +1,69 @@
+<div class="home-container">
+  
+  <header class="header">
+    
+    <div class="location-picker-button" (click)="toggleLocationDropdown($event)">
+      <span class="location-icon">📍</span>
+      <span class="location-text">
+        {{ selectedLocation?.locationName || 'Байршил' }}
+    </span>
+      <span class="dropdown-arrow"></span>
+    </div>
+
+    <div class="logo">
+      <img src="/favicon.png" alt="Үнэлгээ" class="logo-icon">
+      <div class="logo-text">
+        <span>Үнэлье</span>
+        <small>Гоё газар отьё</small>
+      </div>
+    </div>
+
+    <button class="login-button">Нэвтрэх</button>
+  </header>
+
+  <div *ngIf="isLocationDropdownOpen" class="location-dropdown-menu">
+    <div class="dropdown-item" 
+         *ngFor="let loc of locations" 
+         (click)="selectLocation($event, loc)">
+      
+      <div class="item-details">
+        <span class="item-name">{{ loc.locationName }}</span>
+        <span class="item-type">{{ loc.type }}</span>
+      </div>
+      <span class="item-action">></span>
+    </div>
+  </div>
+
+  <section class="search-section">
+    <div class="search-bar-wrapper">
+      
+      <div class="ai-search-toggle">
+        <span class="ai-icon">A+</span>
+        <span class="ai-text">AI хайлт</span>
+        <label class="switch">
+          <input type="checkbox" [(ngModel)]="isAISearchEnabled">
+          <span class="slider round"></span>
+        </label>
+      </div>
+
+      <input type="text" 
+             placeholder="Та ямар газар хайж байна?"
+             [(ngModel)]="searchQuery"
+             (keyup.enter)="handleSearch()">
+      
+      <button class="search-button" (click)="handleSearch()">Хайх</button>
+    </div>
+  </section>
+
+  <section class="category-grid">
+    <div class="category-item" 
+         *ngFor="let category of categories" 
+         (click)="onCategoryClick(category)">
+      
+      <div class="category-icon-wrapper">
+        <img [src]="category.iconFilePath" [alt]="category.categoryName" class="category-icon">
+      </div>
+      <span class="category-name">{{ category.categoryName }}</span>
+    </div>
+  </section>
+</div>
