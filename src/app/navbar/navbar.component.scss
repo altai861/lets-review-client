@@ -52,6 +52,10 @@
   cursor: pointer;
 }
 
+.login-button:hover {
+  background-color: #dadada;
+}
+
 // --- LOCATION DROPDOWN ---
 .location-dropdown-menu {
   position: absolute;

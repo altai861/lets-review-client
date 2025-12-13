@@ -1,0 +1,58 @@
+<div class="map-page-container">
+    <app-navbar></app-navbar>
+
+    <div class="search-filter-area">
+
+        <div class="search-bar-unified">
+
+            <div class="ai-search-toggle">
+                <span class="ai-icon">A+</span>
+                <span class="ai-text">AI хайлт</span>
+                <label class="switch">
+                    <input type="checkbox" [(ngModel)]="isAISearchEnabled" (change)="performSearch()">
+                    <span class="slider round"></span>
+                </label>
+            </div>
+
+            <input type="text" placeholder="Та ямар газар хайж байна?" [(ngModel)]="searchText"
+                (keyup.enter)="performSearch()">
+
+            <button class="search-button-primary" (click)="performSearch()">Хайх</button>
+        </div>
+
+        <div class="category-checkboxes">
+            @for (cat of availableCategories; track cat.categoryId) {
+            <label>
+                <input type="checkbox" [checked]="selectedCategoryIds.includes(cat.categoryId)"
+                    (change)="onCategoryToggle(cat.categoryId, $event)">
+                {{ cat.categoryName }}
+            </label>
+            }
+        </div>
+    </div>
+
+    <div class="list-map-container">
+
+        <div class="search-results-list">
+            @if (isLoading) {
+            <p>Түр хүлээнэ үү... (Уншиж байна)</p>
+            } @else if (businesses.length === 0) {
+            <p>Хайлт олдсонгүй.</p>
+            } @else {
+            @for (b of businesses; track b.businessName) {
+            <div class="business-card" [routerLink]="['/business', b.businessId]">
+                <h3>{{ b.businessName }}</h3>
+                <p class="business-info">lat: {{ b.latitude }}, long: {{ b.longitude }}</p>
+                <div class="media-preview">
+                    @for (i of b.media; track i.filePath) {
+                    <img [src]="'http://localhost:8080' + i.filePath" [alt]="b.businessName + ' image'">
+                    }
+                </div>
+            </div>
+            }
+            }
+        </div>
+
+        <div id="map"></div>
+    </div>
+</div>

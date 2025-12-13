@@ -1,0 +1,146 @@
+.map-page-container {
+    padding: 20px;
+    font-family: Arial, sans-serif;
+}
+
+.search-filter-area {
+    margin-bottom: 20px;
+    padding: 0 0 15px 0;
+    /* Remove top/side padding if the unified bar fills width */
+}
+
+/* --- Unified Search Bar Styling (Matching the Image) --- */
+.search-bar-unified {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 60px;
+    /* Standard height */
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    /* Full rounding */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    /* Ensures borders/shadows are clean */
+    margin-bottom: 15px;
+}
+
+/* AI Toggle Segment */
+.ai-search-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 15px;
+    height: 100%;
+    /* Visually separate the toggle from the input */
+    border-right: 1px solid #f0f0f0;
+    background-color: #f7f7f7;
+    cursor: pointer;
+}
+
+.ai-icon {
+    font-weight: bold;
+    color: #007bff;
+}
+
+.ai-text {
+    font-size: 0.9em;
+    color: #555;
+}
+
+/* Text Input Segment */
+.search-bar-unified input[type="text"] {
+    flex-grow: 1;
+    height: 100%;
+    padding: 0 20px;
+    border: none;
+    outline: none;
+    /* Remove focus outline */
+    font-size: 16px;
+    background: transparent;
+}
+
+/* Search Button Segment */
+.search-button-primary {
+    // Styling to match the distinct orange button in the image
+    height: 50px;
+    padding: 0 25px;
+    margin: 5px;
+    /* Creates internal spacing for the button inside the container */
+    background-color: #ff5733;
+    /* Bright orange/red */
+    color: white;
+    font-weight: bold;
+    border: none;
+    border-radius: 25px;
+    /* Rounded button inside the rounded bar */
+    cursor: pointer;
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+    /* Prevents button from shrinking */
+}
+
+.search-button-primary:hover {
+    background-color: #e64a26;
+}
+
+/* Category Checkboxes (Existing style, but ensure it flows under the new bar) */
+.category-checkboxes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-left: 10px;
+}
+
+/* --- List and Map Container --- */
+.list-map-container {
+    display: flex;
+    gap: 20px; // Space between list and map
+    max-height: 600px; // Limit total height
+}
+
+.search-results-list {
+    flex: 1; // Takes up 1 part of the space (e.g., 30%)
+    max-height: 600px;
+    overflow-y: auto; // Make the list scrollable
+    padding-right: 10px; // Space for scrollbar
+}
+
+#map {
+    flex: 2; // Takes up 2 parts of the space (e.g., 70%)
+    height: 600px; // Must have a height!
+    border-radius: 8px;
+    min-width: 400px; // Ensure map doesn't get too small
+}
+
+/* --- Business Card Styling --- */
+.business-card {
+    border: 1px solid #eee;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    background-color: white;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+
+    h3 {
+        margin-top: 0;
+        margin-bottom: 5px;
+        font-size: 1.2em;
+        color: #333;
+    }
+}
+
+.media-preview {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+
+    img {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 4px;
+        flex-shrink: 0;
+    }
+}

@@ -1,0 +1,127 @@
+.login-container {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #f7f7f7;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+
+    .logo-icon {
+        width: 60px;
+        height: 60px;
+        margin-right: 12px;
+    }
+
+    .logo-text {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #ff5733;
+
+        small {
+            display: block;
+            font-size: 0.6rem;
+            font-weight: normal;
+            color: #777;
+        }
+    }
+}
+
+/* Card */
+.login-card {
+    background: #fff;
+    padding: 30px;
+    width: 350px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+}
+
+/* Form */
+#login-form {
+    display: flex;
+    flex-direction: column;
+
+    label {
+        font-size: 0.85rem;
+        margin-bottom: 5px;
+        color: #444;
+    }
+
+    input {
+        padding: 10px 12px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 0.9rem;
+
+        &:focus {
+            outline: none;
+            border-color: #ff5733;
+        }
+    }
+}
+
+/* Buttons */
+.btn {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.2s ease;
+
+    &.primary {
+        background: #ff5733;
+        color: white;
+
+        &:hover {
+            background: #e64a2e;
+        }
+    }
+
+    &.secondary {
+        background: transparent;
+        color: #ff5733;
+        border: 1px solid #ff5733;
+
+        &:hover {
+            background: #ff5733;
+            color: white;
+        }
+    }
+}
+
+/* Divider */
+.divider {
+    text-align: center;
+    margin: 15px 0;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+.is-invalid {
+    border-color: #dc3545;
+    /* Улаан хүрээ */
+}
+
+.invalid-feedback {
+    color: #dc3545;
+    /* Улаан текст */
+    font-size: 0.875em;
+    /* Жижиг фонт */
+    margin-top: 0.25rem;
+    margin-bottom: 1rem;
+    /* Дараагийн элементээс зай авах */
+}

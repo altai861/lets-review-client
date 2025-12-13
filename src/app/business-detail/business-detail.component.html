@@ -1,0 +1,42 @@
+<div class="detail-page-container">
+    <app-navbar></app-navbar>
+
+    @if (isLoading) {
+    <div class="loading-state">
+        <p>Түр хүлээнэ үү... (Мэдээлэл уншиж байна)</p>
+    </div>
+    } @else if (business) {
+    <div class="business-content">
+
+        <header class="business-header">
+            <h1>{{ business.businessName }}</h1>
+            <p class="business-location">
+                <i class="icon-map-marker"></i> {{ business.latitude }}, {{ business.longitude }}
+            </p>
+        </header>
+
+        <section class="image-gallery">
+            @for (mediaItem of business.media; track mediaItem.filePath) {
+            <img [src]="getImagePath(mediaItem.filePath)" [alt]="'Image of ' + business.businessName"
+                class="business-image">
+            }
+            @if (business.media.length === 0) {
+            <div class="no-image">Зураг олдсонгүй</div>
+            }
+        </section>
+
+        <section class="business-description">
+            <h2>Товч мэдээлэл</h2>
+            <p>Нэмэлт мэдээлэл болон дэлгэрэнгүй тайлбар энд байна. (Зөвхөн DTO-д байгаа талбаруудыг харуулна.)</p>
+
+            <!-- <ul class="info-list">
+                <li><strong>Category ID:</strong> {{ business.categoryId }}</li>
+            </ul> -->
+        </section>
+    </div>
+    } @else {
+    <div class="error-state">
+        <p>Уучлаарай, дэлгэрэнгүй мэдээлэл олдсонгүй.</p>
+    </div>
+    }
+</div>

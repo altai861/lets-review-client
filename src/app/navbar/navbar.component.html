@@ -7,12 +7,12 @@
         <span class="dropdown-arrow"></span>
     </div>
 
-    <div class="logo">
-      <img src="/favicon.png" alt="Үнэлгээ" class="logo-icon">
-      <div class="logo-text">
-        <span>Үнэлье</span>
-        <small>Гоё газар отьё</small>
-      </div>
+    <div class="logo" routerLink="/">
+        <img src="/favicon.png" alt="Үнэлгээ" class="logo-icon">
+        <div class="logo-text">
+            <span>Үнэлье</span>
+            <small>Гоё газар ольё</small>
+        </div>
     </div>
 
     <div>
@@ -20,18 +20,17 @@
     </div>
 
     @if(isLocationDropdownOpen) {
-        <div class="location-dropdown-menu">
-            @for (loc of locations; track $index) {
-                <div class="dropdown-item" 
-                    (click)="selectLocation($event, loc)">
-                
-                    <div class="item-details">
-                        <span class="item-name">{{ loc.locationName }}</span>
-                        <span class="item-type">{{ loc.type }}</span>
-                    </div>
-                    <span class="item-action">></span>
-                </div>
-            }
+    <div class="location-dropdown-menu">
+        @for (loc of locations; track $index) {
+        <div class="dropdown-item" (click)="selectLocation($event, loc)">
+
+            <div class="item-details">
+                <span class="item-name">{{ loc.locationName }}</span>
+                <span class="item-type">{{ loc.type }}</span>
+            </div>
+            <span class="item-action">></span>
         </div>
+        }
+    </div>
     }
 </header>

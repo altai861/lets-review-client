@@ -18,20 +18,21 @@ export class HomeComponent implements OnInit {
   locations: LocationDTO[] = [];
   selectedLocation: LocationDTO | null = null;
   isLocationDropdownOpen: boolean = false;
-  
+
   // Search State
   searchQuery: string = '';
   isAISearchEnabled: boolean = false;
 
   // Category State
   categories: CategoryDTO[] = [];
+  selectedCategoryIds: number[] = [];
 
-  constructor(private homeService: HomeService, private router: Router) {}
+  constructor(private homeService: HomeService, private router: Router) { }
 
   ngOnInit(): void {
     this.loadLocations();
     this.loadCategories();
-    
+
     // Attach click listener to document to close the dropdown when clicking outside
     document.addEventListener('click', this.closeDropdown.bind(this));
   }
@@ -41,7 +42,7 @@ export class HomeComponent implements OnInit {
   }
 
   // --- API Loaders ---
-  
+
   private loadLocations(): void {
     this.homeService.getLocations().subscribe({
       next: (data) => {
@@ -70,7 +71,7 @@ export class HomeComponent implements OnInit {
 
   toggleLocationDropdown(event: Event): void {
     // Prevent event from bubbling up to the document click handler immediately
-    event.stopPropagation(); 
+    event.stopPropagation();
     this.isLocationDropdownOpen = !this.isLocationDropdownOpen;
   }
 
@@ -80,7 +81,7 @@ export class HomeComponent implements OnInit {
     this.isLocationDropdownOpen = false;
     console.log('Location selected:', location.locationName);
   }
-  
+
   // Close dropdown if click occurs anywhere outside of the location button
   closeDropdown(event: Event): void {
     const target = event.target as HTMLElement;
@@ -90,21 +91,85 @@ export class HomeComponent implements OnInit {
   }
 
   // --- Search Logic ---
-  
+
   handleSearch(): void {
-    const locationName = this.selectedLocation ? this.selectedLocation.locationName : 'None';
-    const searchType = this.isAISearchEnabled ? 'AI' : 'Standard';
-    
-    console.log(`Executing ${searchType} search for "${this.searchQuery}" in ${locationName}`);
-    // **TODO:** Implement Navigation or API call for search results
+    const queryParams: any = {};
+
+    // 1. Add Text Query
+    if (this.searchQuery) {
+      queryParams['text'] = this.searchQuery;
+    }
+
+    // 2. Add Location ID and Type using the helper function
+    const locationParams = this.getSelectedLocationQueryParams();
+    if (locationParams) {
+      // Pass the calculated specific ID
+      queryParams['locationId'] = locationParams.locationId;
+      // Pass the type data
+      queryParams['locationType'] = locationParams.locationType;
+    }
+
+    // 3. Add AI Flag
+    if (this.isAISearchEnabled) {
+      queryParams['ai'] = true;
+    }
+
+    console.log('Navigating to /search with query parameters (Text Search):', queryParams);
+
+    // Navigate to the search route with query parameters
+    this.router.navigate(['/search'], { queryParams: queryParams });
   }
 
   // --- Category Logic ---
 
   onCategoryClick(category: CategoryDTO): void {
-    console.log(`Navigating to category: ${category.categoryName} (ID: ${category.categoryId})`);
-    
-    // ⬅️ 3. Navigate to the new route, passing the categoryId
-    this.router.navigate(['/search', category.categoryId]); 
+    console.log(`Navigating with category: ${category.categoryName} (ID: ${category.categoryId})`);
+
+    const locationParams = this.getSelectedLocationQueryParams();
+
+    const queryParams: any = {
+      categories: category.categoryId,
+    };
+
+    if (locationParams) {
+      queryParams['locationId'] = locationParams.locationId;
+      queryParams['locationType'] = locationParams.locationType;
+    }
+
+    // Navigate to the search route with query parameters
+    this.router.navigate(['/search'], { queryParams: queryParams });
+  }
+
+  private getSelectedLocationQueryParams(): { locationId: number; locationType: LocationType } | null {
+    if (!this.selectedLocation) {
+      return null;
+    }
+
+    const loc = this.selectedLocation;
+    let specificId: number | null = null;
+
+    // 1. Check for District ID (most specific)
+    if (loc.districtId) {
+      specificId = loc.districtId;
+    }
+    // 2. Check for Province ID
+    else if (loc.provinceId) {
+      specificId = loc.provinceId;
+    }
+    // 3. Use Country ID (least specific)
+    else if (loc.countryId) {
+      specificId = loc.countryId;
+    }
+
+    if (specificId !== null) {
+      return {
+        // The determined specific ID
+        locationId: specificId,
+        // The type of the selected location object (Country, Province, District)
+        locationType: loc.type
+      };
+    }
+
+    return null;
   }
 }

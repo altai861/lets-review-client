@@ -1,0 +1,169 @@
+.register-container {
+  min-height: 100vh;
+  background: #f7f7f7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+
+  .logo-icon {
+    width: 55px;
+    height: 55px;
+    margin-right: 10px;
+  }
+
+  .logo-text {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #ff5733;
+
+    small {
+      display: block;
+      font-size: 0.6rem;
+      color: #777;
+    }
+  }
+}
+
+.register-card {
+  background: white;
+  width: 420px;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+
+    input {
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+
+      &:focus {
+        outline: none;
+        border-color: #ff5733;
+      }
+    }
+  }
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+
+  input {
+    flex: 1;
+  }
+}
+
+.btn.primary {
+  margin-top: 10px;
+  background: #ff5733;
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+
+  &:hover {
+    background: #e64a2e;
+  }
+}
+
+.login-link {
+  margin-top: 15px;
+  text-align: center;
+  font-size: 0.85rem;
+
+  a {
+    color: #ff5733;
+    text-decoration: none;
+    font-weight: bold;
+  }
+}
+
+.error {
+  color: red;
+  font-size: 0.8rem;
+  margin-bottom: 8px;
+}
+
+/* Input талбарын дээр гарч ирэх label-д зориулсан загвар (санал болгож байна) */
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  margin-top: 1rem;
+  font-weight: bold;
+}
+
+/* Нийтэд ашиглах алдааны загвар */
+.is-invalid {
+  border-color: #dc3545 !important;
+  /* Улаан хүрээ */
+}
+
+.field-error {
+  color: #dc3545;
+  /* Улаан текст */
+  font-size: 0.875em;
+  margin-top: 0.25rem;
+}
+
+.form-warning {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 1rem;
+  border: 1px solid #f5c6cb;
+  border-radius: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+/* Таны анхны CSS-үүд энд хэвээр үлдэнэ */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  display: block;
+  width: 100%;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  /* Зайг багасгаж, field-error-той ойртуулав */
+}
+
+.row {
+  display: flex;
+  gap: 1rem;
+}
+
+.row>div {
+  flex: 1;
+}
+
+.api-error-warning {
+  background-color: #f8d7da;
+  /* Цайвар улаан фон */
+  color: #721c24;
+  /* Хар хүрэн текст */
+  padding: 1rem;
+  border: 1px solid #f5c6cb;
+  border-radius: 0.25rem;
+  margin-bottom: 1rem;
+  /* Формоос зай авах */
+  text-align: center;
+}

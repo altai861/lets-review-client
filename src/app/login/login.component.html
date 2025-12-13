@@ -1,10 +1,42 @@
-<main>
-    <h2>Нэвтрэх</h2>
-    <form>
-        <label htmlFor="email">Email</label>
-        <input id="email" type="email" >
+<main class="login-container">
+    <!-- Logo -->
+    <div class="logo" routerLink="/">
+        <img src="/favicon.png" alt="Үнэлгээ" class="logo-icon" />
+        <div class="logo-text">
+            <span>Үнэлье</span>
+            <small>Гоё газар ольё</small>
+        </div>
+    </div>
 
-        <label htmlFor="password">Password</label>
-        <input id="password" type="password" >
-    </form>
+    <!-- Card -->
+    <div class="login-card">
+        <h2>Нэвтрэх</h2>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" id="login-form">
+            <label for="email">Цахим шуудангийн хаяг</label>
+            <input id="email" type="email" placeholder="example@email.com" formControlName="email"
+                [ngClass]="{ 'is-invalid': submitted && f['email'].errors }" />
+            <!-- Email алдааны мессеж -->
+            <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                <div *ngIf="f['email'].errors['required']">Цахим шуудангийн хаяг заавал шаардлагатай.</div>
+                <div *ngIf="f['email'].errors['email']">Зөв цахим шуудангийн хаяг оруулна уу.</div>
+            </div>
+
+            <label for="password">Нууц үг</label>
+            <input id="password" type="password" placeholder="••••••••" formControlName="password"
+                [ngClass]="{ 'is-invalid': submitted && f['password'].errors }" />
+            <!-- Нууц үгний алдааны мессеж -->
+            <div *ngIf="submitted && f['password'].errors" class="invalid-feedback">
+                <div *ngIf="f['password'].errors['required']">Нууц үг заавал шаардлагатай.</div>
+            </div>
+
+            <button type="submit" class="btn primary">Нэвтрэх</button>
+        </form>
+
+        <div class="divider">эсвэл</div>
+
+        <button class="btn secondary" routerLink="/register">
+            Бүртгүүлэх
+        </button>
+    </div>
 </main>

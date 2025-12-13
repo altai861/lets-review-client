@@ -1,0 +1,101 @@
+<main class="register-container">
+    <!-- Logo -->
+    <div class="logo" routerLink="/">
+        <img src="/favicon.png" alt="Үнэлгээ" class="logo-icon" />
+        <div class="logo-text">
+            <span>Үнэлье</span>
+            <small>Гоё газар ольё</small>
+        </div>
+    </div>
+
+    <!-- Card -->
+    <div class="register-card">
+        <h2>Бүртгүүлэх</h2>
+
+        <div class="api-error-warning" *ngIf="errorMessage">
+            ⚠️ {{ errorMessage }}
+        </div>
+
+        <!-- GLOBAL FORM WARNING -->
+        <div class="form-warning" *ngIf="submitted && registerForm.invalid">
+            ⚠️ Илгээхийн өмнө алдаатай талбаруудыг засна уу.
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <!-- Username -->
+            <label for="username">Хэрэглэгчийн нэр</label>
+            <input id="username" type="text" placeholder="Хэрэглэгчийн нэр" formControlName="username"
+                [ngClass]="{ 'is-invalid': submitted && f['username'].errors }" />
+            <div class="field-error" *ngIf="submitted && f['username'].errors">
+                Хэрэглэгчийн нэр заавал шаардлагатай.
+            </div>
+
+            <!-- Name row -->
+            <div class="row">
+                <div>
+                    <label for="firstname">Эцэг/Эхийн нэр</label>
+                    <input id="firstname" type="text" placeholder="Эцэг/Эхийн нэр" formControlName="firstname"
+                        [ngClass]="{ 'is-invalid': submitted && f['firstname'].errors }" />
+                    <div class="field-error" *ngIf="submitted && f['firstname'].errors">
+                        Эхний нэр заавал шаардлагатай.
+                    </div>
+                </div>
+                <div>
+                    <label for="lastname">Өөрийн нэр</label>
+                    <input id="lastname" type="text" placeholder="Өөрийн нэр" formControlName="lastname"
+                        [ngClass]="{ 'is-invalid': submitted && f['lastname'].errors }" />
+                    <div class="field-error" *ngIf="submitted && f['lastname'].errors">
+                        Сүүлийн нэр заавал шаардлагатай.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Phone -->
+            <label for="phoneNumber">Утасны дугаар</label>
+            <input id="phoneNumber" type="text" placeholder="Утасны дугаар (8 оронтой)" formControlName="phoneNumber"
+                [ngClass]="{ 'is-invalid': submitted && f['phoneNumber'].errors }" />
+            <div class="field-error" *ngIf="submitted && f['phoneNumber'].errors">
+                <span *ngIf="f['phoneNumber'].errors?.['required']">Утасны дугаар заавал шаардлагатай.</span>
+                <span *ngIf="f['phoneNumber'].errors?.['pattern']">Утасны дугаар 8 оронтой байх ёстой.</span>
+            </div>
+
+            <!-- Email -->
+            <label for="email">Цахим шуудан</label>
+            <input id="email" type="email" placeholder="example@email.com" formControlName="email"
+                [ngClass]="{ 'is-invalid': submitted && f['email'].errors }" />
+            <div class="field-error" *ngIf="submitted && f['email'].errors">
+                <span *ngIf="f['email'].errors?.['required']">Цахим шуудан заавал шаардлагатай.</span>
+                <span *ngIf="f['email'].errors?.['email']">Зөв цахим шуудангийн хаяг оруулна уу.</span>
+            </div>
+
+            <!-- Password -->
+            <label for="password">Нууц үг</label>
+            <input id="password" type="password" placeholder="Нууц үг (хамгийн багадаа 6 тэмдэгт)"
+                formControlName="password" [ngClass]="{ 'is-invalid': submitted && f['password'].errors }" />
+            <div class="field-error" *ngIf="submitted && f['password'].errors">
+                <span *ngIf="f['password'].errors?.['required']">Нууц үг заавал шаардлагатай.</span>
+                <span *ngIf="f['password'].errors?.['minlength']">Нууц үг хамгийн багадаа 6 тэмдэгтээс тогтох
+                    ёстой.</span>
+            </div>
+
+            <!-- Confirm Password -->
+            <label for="confirmPassword">Нууц үгийг давтах</label>
+            <input id="confirmPassword" type="password" placeholder="Нууц үгийг давтах"
+                formControlName="confirmPassword"
+                [ngClass]="{ 'is-invalid': submitted && (f['confirmPassword'].errors || passwordMismatch) }" />
+            <div class="field-error" *ngIf="passwordMismatch">
+                Нууц үгнүүд таарахгүй байна.
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn primary">
+                Бүртгүүлэх
+            </button>
+        </form>
+
+        <!-- Login link -->
+        <div class="login-link">
+            Бүртгэлтэй юу? <a routerLink="/login">Нэвтрэх</a>
+        </div>
+    </div>
+</main>
