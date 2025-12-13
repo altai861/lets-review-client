@@ -1,38 +1,6 @@
 <div class="home-container">
   
-  <header class="header">
-    
-    <div class="location-picker-button" (click)="toggleLocationDropdown($event)">
-      <span class="location-icon">📍</span>
-      <span class="location-text">
-        {{ selectedLocation?.locationName || 'Байршил' }}
-    </span>
-      <span class="dropdown-arrow"></span>
-    </div>
-
-    <div class="logo">
-      <img src="/favicon.png" alt="Үнэлгээ" class="logo-icon">
-      <div class="logo-text">
-        <span>Үнэлье</span>
-        <small>Гоё газар отьё</small>
-      </div>
-    </div>
-
-    <button class="login-button">Нэвтрэх</button>
-  </header>
-
-  <div *ngIf="isLocationDropdownOpen" class="location-dropdown-menu">
-    <div class="dropdown-item" 
-         *ngFor="let loc of locations" 
-         (click)="selectLocation($event, loc)">
-      
-      <div class="item-details">
-        <span class="item-name">{{ loc.locationName }}</span>
-        <span class="item-type">{{ loc.type }}</span>
-      </div>
-      <span class="item-action">></span>
-    </div>
-  </div>
+ <app-navbar></app-navbar>
 
   <section class="search-section">
     <div class="search-bar-wrapper">

@@ -1,7 +1,19 @@
 <div class="map-page-container">
-    <h2>Businesses in Category: {{ categoryId }}</h2>
+
+    <div>
+        @for (b of businesses; track $index) {
+            <div>
+                <p>{{ b.businessName }}</p>
+                @for (i of b.media; track $index) {
+                    <img [src]="'http://localhost:8080' + i.filePath">
+                }
+            </div>
+        }
+    </div>
     
     <div id="map"></div>
     
-    <p *ngIf="businesses.length === 0">Loading businesses or none found...</p>
+    @if (businesses.length === 0) {
+        <p>Loading businesses or none found...</p>
+    }
 </div>

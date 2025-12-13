@@ -2,7 +2,7 @@
 
 import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import * as L from 'leaflet'; // ⬅️ Requires 'npm install leaflet @types/leaflet'
+import * as L from 'leaflet'; 
 import { BusinessDTO } from '../model/business.mode';
 import { HomeService } from '../service/home.service';
 
@@ -11,7 +11,6 @@ import { HomeService } from '../service/home.service';
   selector: 'app-map-page',
   templateUrl: './map-page.component.html',
   styleUrls: ['./map-page.component.scss'],
-  // ... imports for standalone component (FormsModule, CommonModule, etc.)
 })
 export class MapPageComponent implements OnInit, AfterViewInit {
   categoryId!: number;
